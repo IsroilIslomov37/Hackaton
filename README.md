@@ -1,16 +1,67 @@
-# React + Vite
+# Вовремя
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Напоминание о приёме лекарств, которое подстраивается под человека, а не наоборот.
 
-Currently, two official plugins are available:
+## Идея
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Трекеры таблеток бросают на второй день, потому что они напоминают в то время,
+которое человек однажды вписал, и продолжают напоминать в него же — даже когда
+жизнь давно идёт по другому расписанию. Уведомление в 08:00 превращается в шум,
+который отклоняют не глядя.
 
-## React Compiler
+«Вовремя» смотрит, когда таблетку принимают **на самом деле**. Если неделю подряд
+кнопка «Принял» нажимается в 09:40, а напоминание приходит в 08:00, приложение
+предлагает сдвинуть напоминание. Не человека к плану, а план к человеку.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Поэтому первый день и седьмой выглядят по-разному: в первый день это обычный
+список, к седьмому — накопленная картина и конкретное предложение.
 
-## Expanding the Oxlint configuration
+## Что видит пользователь
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Экран | Назначение |
+|---|---|
+| **Сегодня** | Список на день, кнопка «Принял» — фиксирует фактическое время |
+| **Неделя** | Сетка 7 дней, процент соблюдения, график расхождения и предложение сдвига |
+| **Данные** | Что хранится и что не хранится — открытым текстом |
+
+## Границы
+
+Приложение не ставит диагнозов, не советует дозировки и не интерпретирует
+показатели. Оно оперирует только двумя фактами: когда напоминание запланировано
+и когда пользователь отметил приём. Всё остальное — к врачу.
+
+Название препарата вводится свободной строкой и никуда не сверяется: подойдёт
+«утренние». Это осознанное решение — перечень лекарств рассказывает о человеке
+больше, чем он обычно готов сообщить.
+
+## Запуск
+
+```bash
+npm install
+cp .env.example .env    # заполнить доступы к MongoDB
+npm run db:ping         # проверить связь с базой
+npm run db:seed         # засеять неделю демо-данных
+```
+
+Дальше в двух терминалах:
+
+```bash
+npm run server          # API на :3000
+npm run dev             # интерфейс на :5173
+```
+
+Vite проксирует `/api` на бэкенд, так что отдельная настройка CORS для разработки
+не нужна.
+
+## Как это устроено
+
+- **Фронтенд** — React 19 + Vite, без UI-библиотек
+- **Бэкенд** — Express 5, MongoDB Atlas
+- **Коллекции** — `medications` (что и во сколько) и `doses` (по записи на день)
+
+Предложение о сдвиге считается в `server/index.js`: берётся медиана фактического
+времени приёма за неделю, сравнивается с плановым, и если расхождение больше 25
+минут при трёх и более наблюдениях — появляется карточка. Медиана, а не среднее:
+один приём в три часа ночи после смены не должен утянуть за собой всю неделю.
+
+Перед демо см. `DEPLOY.md`.
