@@ -5,15 +5,25 @@
  * catalogue instead of hardcoding a second copy.
  */
 
-// Adult sleep guidance from the US CDC and the American Academy of Sleep
-// Medicine: 7 hours or more per night. We treat 7–9h as "on target" and never
-// present this as a personal medical recommendation.
-export const SLEEP = {
-  targetMinMinutes: 7 * 60,
-  targetMaxMinutes: 9 * 60,
-  // Bedtime consistency matters as much as duration; this is the window we
-  // consider "kept the schedule".
-  bedtimeDriftMinutes: 45,
+export const SLEEP_RECOMMENDATIONS = [
+  { maxAge: 0.25, min: 14, max: 17 },
+  { maxAge: 1, min: 12, max: 16 },
+  { maxAge: 2, min: 11, max: 14 },
+  { maxAge: 5, min: 10, max: 13 },
+  { maxAge: 12, min: 9, max: 12 },
+  { maxAge: 18, min: 8, max: 10 },
+  { maxAge: 64, min: 7, max: 9 },
+  { maxAge: 999, min: 7, max: 8 },
+];
+
+export function getSleepTarget(age) {
+  const parsedAge = Number(age) || 30; // Default to adult if invalid
+  const rec = SLEEP_RECOMMENDATIONS.find(r => parsedAge <= r.maxAge) || SLEEP_RECOMMENDATIONS[6];
+  return {
+    targetMinMinutes: rec.min * 60,
+    targetMaxMinutes: rec.max * 60,
+    bedtimeDriftMinutes: 45,
+  };
 }
 
 export const COINS = {
@@ -26,12 +36,10 @@ export const COINS = {
 }
 
 export const SHOP = [
-  { id: 'theme-night', cost: 150, category: 'theme' },
-  { id: 'theme-sunrise', cost: 150, category: 'theme' },
-  { id: 'streak-freeze', cost: 300, category: 'utility', consumable: true },
-  { id: 'insight-pack', cost: 450, category: 'feature' },
-  { id: 'family-seat', cost: 600, category: 'feature' },
-  { id: 'report-pdf', cost: 250, category: 'utility', consumable: true },
+  { id: '1-month-sub', cost: 1000, category: 'subscription', consumable: true },
+  { id: '3-month-sub', cost: 2500, category: 'subscription', consumable: true },
+  { id: '12-month-sub', cost: 8000, category: 'subscription', consumable: true },
+  { id: 'fitness-watch', cost: 20000, category: 'physical' },
 ]
 
 export const BILLING = {
@@ -55,18 +63,18 @@ export function sleepDuration(bedtime, wakeTime) {
   return end > start ? end - start : end + 1440 - start
 }
 
-export function isOnTarget(minutes) {
-  return minutes >= SLEEP.targetMinMinutes && minutes <= SLEEP.targetMaxMinutes
+export function isOnTarget(minutes, target) {
+  return minutes >= target.targetMinMinutes && minutes <= target.targetMaxMinutes
 }
 
 /**
  * Coins for one night. Returns the individual reasons too, so the wallet can
  * show why it moved rather than a bare number.
  */
-export function coinsForNight({ minutes, bedtimeDrift }) {
+export function coinsForNight({ minutes, bedtimeDrift, target }) {
   const awards = [{ reason: 'logged', amount: COINS.logged }]
-  if (isOnTarget(minutes)) awards.push({ reason: 'onTarget', amount: COINS.onTarget })
-  if (bedtimeDrift !== null && Math.abs(bedtimeDrift) <= SLEEP.bedtimeDriftMinutes) {
+  if (isOnTarget(minutes, target)) awards.push({ reason: 'onTarget', amount: COINS.onTarget })
+  if (bedtimeDrift !== null && Math.abs(bedtimeDrift) <= target.bedtimeDriftMinutes) {
     awards.push({ reason: 'consistent', amount: COINS.consistent })
   }
   return awards

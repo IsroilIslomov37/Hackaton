@@ -5,7 +5,35 @@
  */
 export const extra = {
   uz: {
-    nav: { today: 'Bugun', sleep: 'Uyqu', shop: "Do'kon", stats: 'Statistika', care: "G'amxo'rlik", plus: 'Plus', why: 'Nega biz', data: "Ma'lumotlar" },
+    nav: { today: 'Bugun', sleep: 'Uyqu', shop: "Do'kon", stats: 'Statistika', care: "G'amxo'rlik", plus: 'Plus', why: 'Nega biz', settings: 'Sozlamalar' },
+
+    natural: {
+      title: "Tabiiy yordamchilar",
+      items: [
+        { t: "Moychechak choyi", d: "Tinchlantiruvchi ta'sirga ega, asablarni bo'shashtiradi." },
+        { t: "Iliq sut", d: "Tarkibidagi triptofan melatonin ishlab chiqarishga yordam beradi." },
+        { t: "Bodom", d: "Mushaklarni bo'shashtiruvchi magniy manbai." },
+        { t: "Banan", d: "Kaliy va magniyga boy, uyquga ketishni osonlashtiradi." }
+      ]
+    },
+
+
+    settings: {
+      title: 'Sozlamalar',
+      themeTitle: 'Ko‘rinish',
+      themeNote: 'Tizim bo‘yicha yoki qo‘lda tanlang.',
+      themes: { system: 'Tizim bo‘yicha', light: 'Yorug‘', dark: 'Qorong‘i' },
+      langTitle: 'Til',
+      dataTitle: "Ma'lumotlaringiz",
+      dataNote:
+        "Hammasi shu brauzerda saqlanadi. Server yo'q, hisob yo'q — ma'lumot hech qayerga yuborilmaydi.",
+      export: 'Yuklab olish (JSON)',
+      reset: 'Demo ma’lumotni tiklash',
+      clear: "Hammasini o'chirish",
+      clearConfirm: "Hamma yozuvlar o'chiriladi. Davom etamizmi?",
+      cleared: "O'chirildi",
+      restored: 'Tiklandi',
+    },
 
     water: {
       title: 'Suv',
@@ -77,12 +105,10 @@ export const extra = {
       ledgerTitle: "Oxirgi harakatlar",
       empty: "Hali harakat yo'q",
       items: {
-        'theme-night': { t: 'Tungi mavzu', d: "Qorong'i, ko'zni charchatmaydigan ko'rinish" },
-        'theme-sunrise': { t: 'Tong mavzusi', d: 'Iliq, ertalabki ranglar' },
-        'streak-freeze': { t: 'Seriyani muzlatish', d: 'Bir kunni o\'tkazib yuborsangiz, seriya uzilmaydi' },
-        'insight-pack': { t: 'Kengaytirilgan tahlil', d: 'Chuqurroq naqshlar va oylik hisobot' },
-        'family-seat': { t: "Oila uchun joy", d: "Yana bir yaqin kishini ulash" },
-        'report-pdf': { t: 'PDF hisobot', d: "Haftalik hisobotni yuklab olish" },
+        '1-month-sub': { t: '1 oylik obuna', d: 'Vaqtida Plus uchun 1 oylik bepul obuna' },
+        '3-month-sub': { t: '3 oylik obuna', d: 'Vaqtida Plus uchun 3 oylik bepul obuna' },
+        '12-month-sub': { t: '1 yillik obuna', d: 'Vaqtida Plus uchun 1 yillik bepul obuna' },
+        'fitness-watch': { t: 'Aqlli soat (Fitness Watch)', d: 'Uyqu va faollikni kuzatish uchun maxsus aqlli soat' },
       },
     },
 
@@ -150,7 +176,7 @@ export const extra = {
       selected: 'Tanlandi',
       freeTitle: 'Bepul',
       plusTitle: 'Plus',
-      free: ['Uyqu va dori kuzatuvi', '7 kunlik tarix', 'Asosiy eslatmalar', 'Tangalar va do\'kon'],
+      free: ['Uyqu kuzatuvi', '7 kunlik tarix', 'Asosiy eslatmalar', 'Tangalar va do\'kon'],
       paid: ['Cheksiz tarix', 'Kengaytirilgan tahlil', 'Oylik hisobot', 'Oila uchun qo\'shimcha joylar', 'Barcha mavzular'],
       note:
         "To'lov tizimi hali ulanmagan — bu yerda karta ma'lumotlari so'ralmaydi. Tanlov faqat qaysi reja kerakligini eslab qoladi.",
@@ -158,7 +184,34 @@ export const extra = {
   },
 
   ru: {
-    nav: { today: 'Сегодня', sleep: 'Сон', shop: 'Магазин', stats: 'Статистика', care: 'Забота', plus: 'Plus', why: 'Почему мы', data: 'Данные' },
+    nav: { today: 'Сегодня', sleep: 'Сон', shop: 'Магазин', stats: 'Статистика', care: 'Забота', plus: 'Plus', why: 'Почему мы', settings: 'Настройки' },
+
+    natural: {
+      title: "Природные помощники",
+      items: [
+        { t: "Ромашковый чай", d: "Обладает успокаивающим эффектом, расслабляет нервы." },
+        { t: "Тёплое молоко", d: "Содержит триптофан, помогающий вырабатывать мелатонин." },
+        { t: "Миндаль", d: "Источник магния, расслабляющего мышцы." },
+        { t: "Бананы", d: "Богаты калием и магнием, облегчают засыпание." }
+      ]
+    },
+
+    settings: {
+      title: 'Настройки',
+      themeTitle: 'Оформление',
+      themeNote: 'По системе или вручную.',
+      themes: { system: 'Как в системе', light: 'Светлое', dark: 'Тёмное' },
+      langTitle: 'Язык',
+      dataTitle: 'Ваши данные',
+      dataNote:
+        'Всё хранится в этом браузере. Сервера нет, аккаунта нет — данные никуда не уходят.',
+      export: 'Скачать (JSON)',
+      reset: 'Восстановить демо-данные',
+      clear: 'Удалить всё',
+      clearConfirm: 'Все записи будут удалены. Продолжить?',
+      cleared: 'Удалено',
+      restored: 'Восстановлено',
+    },
 
     water: {
       title: 'Вода',
@@ -230,12 +283,10 @@ export const extra = {
       ledgerTitle: 'Последние начисления',
       empty: 'Пока пусто',
       items: {
-        'theme-night': { t: 'Ночная тема', d: 'Тёмное оформление, не режет глаза' },
-        'theme-sunrise': { t: 'Тема рассвета', d: 'Тёплые утренние цвета' },
-        'streak-freeze': { t: 'Заморозка серии', d: 'Пропущенный день не оборвёт серию' },
-        'insight-pack': { t: 'Расширенный анализ', d: 'Более глубокие закономерности и месячный отчёт' },
-        'family-seat': { t: 'Место для семьи', d: 'Подключить ещё одного близкого' },
-        'report-pdf': { t: 'PDF-отчёт', d: 'Скачать недельный отчёт' },
+        '1-month-sub': { t: '1 месяц подписки', d: 'Бесплатная подписка на 1 месяц на Vaqtida Plus' },
+        '3-month-sub': { t: '3 месяца подписки', d: 'Бесплатная подписка на 3 месяца на Vaqtida Plus' },
+        '12-month-sub': { t: '1 год подписки', d: 'Бесплатная подписка на 1 год на Vaqtida Plus' },
+        'fitness-watch': { t: 'Умные часы (Fitness Watch)', d: 'Специальные умные часы для отслеживания сна и активности' },
       },
     },
 
@@ -302,7 +353,7 @@ export const extra = {
       selected: 'Выбрано',
       freeTitle: 'Бесплатно',
       plusTitle: 'Plus',
-      free: ['Трекер сна и лекарств', 'История за 7 дней', 'Базовые напоминания', 'Монеты и магазин'],
+      free: ['Трекер сна', 'История за 7 дней', 'Базовые напоминания', 'Монеты и магазин'],
       paid: ['История без ограничений', 'Расширенный анализ', 'Месячный отчёт', 'Дополнительные места для семьи', 'Все темы'],
       note:
         'Платёжная система пока не подключена — данные карты здесь не запрашиваются. Выбор только запоминает, какой план нужен.',
@@ -310,7 +361,34 @@ export const extra = {
   },
 
   en: {
-    nav: { today: 'Today', sleep: 'Sleep', shop: 'Shop', stats: 'Statistics', care: 'Care', plus: 'Plus', why: 'Why us', data: 'Data' },
+    nav: { today: 'Today', sleep: 'Sleep', shop: 'Shop', stats: 'Statistics', care: 'Care', plus: 'Plus', why: 'Why us', settings: 'Settings' },
+
+    natural: {
+      title: "Natural helpers",
+      items: [
+        { t: "Chamomile tea", d: "Has a calming effect, relaxes nerves." },
+        { t: "Warm milk", d: "Contains tryptophan, which helps produce melatonin." },
+        { t: "Almonds", d: "Source of magnesium, which relaxes muscles." },
+        { t: "Bananas", d: "Rich in potassium and magnesium, makes falling asleep easier." }
+      ]
+    },
+
+    settings: {
+      title: 'Settings',
+      themeTitle: 'Appearance',
+      themeNote: 'Follow the system, or pick one.',
+      themes: { system: 'System', light: 'Light', dark: 'Dark' },
+      langTitle: 'Language',
+      dataTitle: 'Your data',
+      dataNote:
+        'Everything is stored in this browser. No server, no account — nothing is sent anywhere.',
+      export: 'Download (JSON)',
+      reset: 'Restore demo data',
+      clear: 'Delete everything',
+      clearConfirm: 'All entries will be deleted. Continue?',
+      cleared: 'Deleted',
+      restored: 'Restored',
+    },
 
     water: {
       title: 'Water',
@@ -382,12 +460,10 @@ export const extra = {
       ledgerTitle: 'Recent activity',
       empty: 'Nothing yet',
       items: {
-        'theme-night': { t: 'Night theme', d: 'Dark, easy on the eyes' },
-        'theme-sunrise': { t: 'Sunrise theme', d: 'Warm morning colours' },
-        'streak-freeze': { t: 'Streak freeze', d: 'One missed day will not break the streak' },
-        'insight-pack': { t: 'Deeper insights', d: 'Richer patterns and a monthly report' },
-        'family-seat': { t: 'Family seat', d: 'Connect one more relative' },
-        'report-pdf': { t: 'PDF report', d: 'Download the weekly report' },
+        '1-month-sub': { t: '1-month subscription', d: '1 month of free Vaqtida Plus subscription' },
+        '3-month-sub': { t: '3-month subscription', d: '3 months of free Vaqtida Plus subscription' },
+        '12-month-sub': { t: '1-year subscription', d: '1 year of free Vaqtida Plus subscription' },
+        'fitness-watch': { t: 'Fitness Watch', d: 'Special smart watch to track sleep and activity' },
       },
     },
 
@@ -454,7 +530,7 @@ export const extra = {
       selected: 'Selected',
       freeTitle: 'Free',
       plusTitle: 'Plus',
-      free: ['Sleep and medication tracking', '7-day history', 'Basic reminders', 'Coins and shop'],
+      free: ['Sleep tracking', '7-day history', 'Basic reminders', 'Coins and shop'],
       paid: ['Unlimited history', 'Deeper insights', 'Monthly report', 'Extra family seats', 'All themes'],
       note:
         'No payment provider is wired up — no card details are collected here. Choosing a plan only records which one you want.',

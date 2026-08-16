@@ -9,10 +9,12 @@ import PlansView from './Plans'
 import WaterCard, { DoctorPanel } from './Water'
 import './App.css'
 
-const TABS = ['today', 'sleep', 'week', 'shop', 'stats', 'care', 'plus', 'why', 'data']
+const TABS = ['today', 'sleep', 'week', 'shop', 'stats', 'plus', 'why', 'settings']
+const THEMES = ['system', 'light', 'dark']
 
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || DEFAULT_LANG)
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'system')
 
   useEffect(() => {
     localStorage.setItem('lang', lang)
@@ -20,8 +22,15 @@ export default function App() {
     document.title = `${dict[lang].appName} — ${dict[lang].tagline}`
   }, [lang])
 
+  useEffect(() => {
+    localStorage.setItem('theme', theme)
+    // "system" means stamp nothing and let prefers-color-scheme decide.
+    if (theme === 'system') document.documentElement.removeAttribute('data-theme')
+    else document.documentElement.setAttribute('data-theme', theme)
+  }, [theme])
+
   return (
-    <LangContext.Provider value={{ lang, setLang }}>
+    <LangContext.Provider value={{ lang, setLang, theme, setTheme }}>
       <Shell />
     </LangContext.Provider>
   )
@@ -73,71 +82,96 @@ function Shell() {
 
   return (
     <div className="app">
-      <header className="masthead">
-        <div className="masthead-inner">
-          <div className="brand">
-            <Logo />
-            <div className="brand-text">
-              <span className="brand-name">{t('appName')}</span>
-              <span className="brand-tag">{t('tagline')}</span>
-            </div>
-          </div>
-          <LangSwitch />
-        </div>
-        <nav className="tabs" aria-label={t('nav.today')}>
-          {TABS.map((id) => (
-            <button
-              key={id}
-              type="button"
-              className={tab === id ? 'tab is-active' : 'tab'}
-              aria-current={tab === id ? 'page' : undefined}
-              onClick={() => setTab(id)}
-            >
-              {t(`nav.${id}`)}
-            </button>
-          ))}
-        </nav>
-      </header>
-
+      <Header tab={tab} setTab={setTab} />
       {error && (
         <p className="banner banner-error" role="alert">
           {error}
         </p>
       )}
-
-      <main>
-        {tab === 'today' && (
-          <>
-            <Hero onStart={() => setTab('sleep')} onWhy={() => setTab('why')} />
-            <WaterCard data={data.water} busy={busy} run={run} />
-            <TodayView data={data.today} busy={busy} run={run} />
-          </>
-        )}
-        {tab === 'sleep' && <SleepView data={data.sleep} busy={busy} run={run} />}
-        {tab === 'week' && <WeekView data={data.week} busy={busy} run={run} />}
-        {tab === 'shop' && (
-          <ShopView shop={data.shop} wallet={data.wallet} busy={busy} run={run} error={error} />
-        )}
-        {tab === 'stats' && <StatsView data={data.stats} />}
-        {tab === 'care' && (
-          <>
-            <FamilyView settings={data.settings} today={data.today} busy={busy} run={run} />
-            <DoctorPanel />
-          </>
-        )}
-        {tab === 'plus' && <PlansView billing={data.billing} busy={busy} run={run} />}
-        {tab === 'why' && <WhyView />}
-        {tab === 'data' && <DataView />}
-      </main>
-
-      <footer className="foot">
-        <span>{t('appName')}</span>
-        <span className="dot-sep" aria-hidden="true">
-          ·
-        </span>
-        <span>{t('data.dontTitle')}</span>
-      </footer>
+      <Main tab={tab} setTab={setTab} data={data} busy={busy} run={run} error={error} />
+      <Footer setTab={setTab} />
     </div>
+  )
+}
+
+function Header({ tab, setTab }) {
+  const t = useT()
+  return (
+    <header className="masthead">
+      <div className="masthead-inner">
+        <div className="brand">
+          <Logo />
+          <div className="brand-text">
+            <span className="brand-name">{t('appName')}</span>
+            <span className="brand-tag">{t('tagline')}</span>
+          </div>
+        </div>
+      </div>
+      <nav className="tabs" aria-label={t('nav.today')}>
+        {TABS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            className={tab === id ? 'tab is-active' : 'tab'}
+            aria-current={tab === id ? 'page' : undefined}
+            onClick={() => setTab(id)}
+          >
+            {t(`nav.${id}`)}
+          </button>
+        ))}
+      </nav>
+    </header>
+  )
+}
+
+function Main({ tab, setTab, data, busy, run, error }) {
+  return (
+    <main>
+      {tab === 'today' && (
+        <>
+          <Hero onStart={() => setTab('sleep')} onWhy={() => setTab('why')} />
+          
+          <TodayView data={data.today} busy={busy} run={run} />
+        </>
+      )}
+      {tab === 'sleep' && <SleepView data={data.sleep} busy={busy} run={run} />}
+      {tab === 'week' && <WeekView data={data.week} busy={busy} run={run} />}
+      {tab === 'shop' && (
+        <ShopView shop={data.shop} wallet={data.wallet} busy={busy} run={run} error={error} />
+      )}
+      {tab === 'stats' && <StatsView data={data.stats} />}
+
+      {tab === 'plus' && <PlansView billing={data.billing} busy={busy} run={run} />}
+      {tab === 'why' && <WhyView />}
+      {tab === 'settings' && <SettingsView busy={busy} run={run} />}
+    </main>
+  )
+}
+
+function Footer({ setTab }) {
+  const t = useT()
+  return (
+    <footer className="foot">
+      <div className="foot-brand">
+        <Logo />
+        <div>
+          <strong>{t('appName')}</strong>
+          <span>{t('tagline')}</span>
+        </div>
+      </div>
+      <nav className="foot-links" aria-label={t('nav.settings')}>
+        <button type="button" className="foot-link" onClick={() => setTab('why')}>
+          {t('nav.why')}
+        </button>
+        <button type="button" className="foot-link" onClick={() => setTab('settings')}>
+          {t('data.title')}
+        </button>
+        <button type="button" className="foot-link" onClick={() => setTab('plus')}>
+          {t('plus.title')}
+        </button>
+      </nav>
+      <p className="foot-note">{t('habits.disclaimer')}</p>
+    </footer>
   )
 }
 
@@ -151,25 +185,7 @@ function Logo() {
   )
 }
 
-function LangSwitch() {
-  const { lang, setLang } = useLang()
-  return (
-    <div className="lang" role="group" aria-label="Language">
-      {LANGUAGES.map((l) => (
-        <button
-          key={l.code}
-          type="button"
-          className={lang === l.code ? 'lang-btn is-active' : 'lang-btn'}
-          aria-pressed={lang === l.code}
-          title={l.label}
-          onClick={() => setLang(l.code)}
-        >
-          {l.short}
-        </button>
-      ))}
-    </div>
-  )
-}
+
 
 /* -------------------------------------------------------------------- hero */
 
@@ -243,149 +259,45 @@ function timeOf(value) {
 function TodayView({ data, busy, run }) {
   const t = useT()
   if (!data) return <p className="muted pad">{t('common.loading')}</p>
-
-  const done = data.items.filter((i) => i.status === 'taken')
-  const pending = data.items.filter((i) => i.status !== 'taken')
-
+  const naturalItems = t('natural.items') || []
+  
   return (
     <>
       <section className="panel">
         <div className="today-head">
-          <ProgressRing done={done.length} total={data.items.length} />
           <div>
             <h2>{t('today.title')}</h2>
-            <p className="muted">
-              {t('today.progress', { done: done.length, total: data.items.length })}
-            </p>
+            <p className="muted">{t('today.progress')}</p>
             <p className={data.streak > 0 ? 'streak' : 'streak is-zero'}>
               {data.streak > 0 ? t('today.streak', { n: data.streak }) : t('today.streakNone')}
             </p>
           </div>
         </div>
-
-        {data.items.length === 0 && <p className="empty">{t('today.empty')}</p>}
-
-        <ul className="dose-list">
-          {[...pending, ...done].map((item) => (
-            <li key={item.medicationId} className={item.status === 'taken' ? 'dose is-done' : 'dose'}>
-              <div className="dose-time">{item.scheduledTime}</div>
-              <div className="dose-body">
-                <span className="dose-name">{item.name}</span>
-                {item.note && <span className="dose-note">{item.note}</span>}
-              </div>
-              {item.status === 'taken' ? (
-                <div className="dose-action">
-                  <span className="taken-at">
-                    <span className="status-dot is-taken" aria-hidden="true" />
-                    {t('today.takenAt', { time: timeOf(item.takenAt) })}
-                  </span>
-                  <button
-                    type="button"
-                    className="link-button"
-                    disabled={busy}
-                    onClick={() => run(() => api.undo(item.doseId))}
-                  >
-                    {t('today.undo')}
-                  </button>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className="primary"
-                  disabled={busy}
-                  onClick={() => run(() => api.take(item.doseId))}
-                >
-                  {t('today.take')}
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
-
-        {data.items.length > 0 && pending.length === 0 && (
+        {data.logged ? (
           <p className="all-done">
             <CheckIcon />
             {t('today.allDone')}
           </p>
+        ) : (
+          <p className="empty">{t('today.empty')}</p>
         )}
       </section>
 
-      <AddMedForm busy={busy} run={run} />
-
-      {data.items.length > 0 && (
-        <section className="panel">
-          <h2>{t('today.yourMeds')}</h2>
-          <ul className="med-list">
-            {data.items.map((item) => (
-              <li key={item.medicationId}>
-                <span>
-                  {item.name} <span className="muted">— {item.scheduledTime}</span>
-                </span>
-                <button
-                  type="button"
-                  className="link-button"
-                  disabled={busy}
-                  onClick={() => run(() => api.removeMed(item.medicationId))}
-                >
-                  {t('today.remove')}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section className="panel">
+        <h2>{t('natural.title')}</h2>
+        <ul className="habits">
+          {naturalItems.map((it, i) => (
+            <li key={i}>
+              <span className="habit-num" style={{ background: 'var(--color-primary)', color: 'white' }}>{i + 1}</span>
+              <div>
+                <strong>{it.t}</strong>
+                <p>{it.d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
-  )
-}
-
-function AddMedForm({ busy, run }) {
-  const t = useT()
-  const [name, setName] = useState('')
-  const [note, setNote] = useState('')
-  const [scheduledTime, setScheduledTime] = useState('08:00')
-
-  function submit(event) {
-    event.preventDefault()
-    if (!name.trim()) return
-    run(async () => {
-      await api.addMed({ name, note, scheduledTime })
-      setName('')
-      setNote('')
-    })
-  }
-
-  return (
-    <section className="panel">
-      <h2>{t('add.title')}</h2>
-      <form className="add-form" onSubmit={submit}>
-        <label>
-          <span>{t('add.name')}</span>
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t('add.namePlaceholder')}
-            maxLength={60}
-          />
-        </label>
-        <label>
-          <span>{t('add.time')}</span>
-          <input type="time" value={scheduledTime} onChange={(e) => setScheduledTime(e.target.value)} />
-        </label>
-        <label className="wide">
-          <span>{t('add.note')}</span>
-          <input
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder={t('add.notePlaceholder')}
-            maxLength={80}
-          />
-        </label>
-        <button type="submit" className="primary" disabled={busy || !name.trim()}>
-          {t('add.submit')}
-        </button>
-      </form>
-      <p className="hint">{t('add.hint')}</p>
-    </section>
   )
 }
 
@@ -406,108 +318,62 @@ function WeekView({ data, busy, run }) {
       </section>
     )
   }
-
   const weekdays = dict[lang].weekdays
   const dayLabel = (key) => {
     const [y, m, d] = key.split('-').map(Number)
     return weekdays[new Date(y, m - 1, d).getDay()]
   }
-
   return (
-    <>
-      {data.rows
-        .filter((r) => r.suggestion)
-        .map((row) => (
-          <section className="panel panel-accent" key={row.medicationId}>
-            <span className="pill pill-accent">{t('week.suggestTitle')}</span>
-            <p className="lede lede-lg">
-              {t('week.suggestBody', {
-                name: row.name,
-                suggested: row.suggestion.suggestedTime,
-                current: row.suggestion.currentTime,
-                n: row.suggestion.basedOn,
-              })}
-            </p>
-            <DriftPlot row={row} />
-            <div className="actions">
-              <button
-                type="button"
-                className="primary"
-                disabled={busy}
-                onClick={() => run(() => api.shiftMed(row.medicationId, row.suggestion.suggestedTime))}
-              >
-                {t('week.suggestAction', { time: row.suggestion.suggestedTime })}
-              </button>
-              <span className="muted">{t('week.suggestNote')}</span>
-            </div>
-          </section>
-        ))}
-
-      <section className="panel">
-        <div className="panel-head">
-          <h2>{t('week.title')}</h2>
-          <ul className="legend">
-            {['taken', 'missed', 'pending'].map((k) => (
-              <li key={k}>
-                <span className={`status-dot ${STATUS_CLASS[k]}`} aria-hidden="true" />
-                {t(`week.legend.${k}`)}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="grid-scroll">
-          <table className="week-grid">
-            <caption className="sr-only">{t('week.tableCaption')}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t('week.med')}</th>
-                {data.days.map((d) => (
-                  <th scope="col" key={d}>
-                    <span className="day-name">{dayLabel(d)}</span>
-                    <span className="day-num">{Number(d.slice(-2))}</span>
-                  </th>
-                ))}
-                <th scope="col" className="col-score">
-                  {t('week.total')}
+    <section className="panel">
+      <div className="panel-head">
+        <h2>{t('week.title')}</h2>
+        <ul className="legend">
+          {['taken', 'missed', 'pending'].map((k) => (
+            <li key={k}>
+              <span className={`status-dot ${STATUS_CLASS[k]}`} aria-hidden="true" />
+              {t(`week.legend.${k}`)}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="grid-scroll">
+        <table className="week-grid">
+          <caption className="sr-only">{t('week.tableCaption')}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t('week.med')}</th>
+              {data.days.map((d) => (
+                <th scope="col" key={d}>
+                  <span className="day-name">{dayLabel(d)}</span>
+                  <span className="day-num">{Number(d.slice(-2))}</span>
                 </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.rows.map((row) => (
-                <tr key={row.medicationId}>
-                  <th scope="row">
-                    <span className="row-name">{row.name}</span>
-                    <span className="row-time">{row.scheduledTime}</span>
-                  </th>
-                  {row.cells.map((cell) => (
-                    <td key={cell.date} className={`cell ${STATUS_CLASS[cell.status]}`}>
-                      <span className="cell-glyph" aria-hidden="true">
-                        {STATUS_GLYPH[cell.status]}
-                      </span>
-                      <span className="sr-only">{t(`week.legend.${cell.status}`) ?? ''}</span>
-                      {cell.status === 'taken' && (
-                        <span className="cell-time">{timeOf(cell.takenAt)}</span>
-                      )}
-                    </td>
-                  ))}
-                  <td className="col-score">
-                    {row.adherence === null ? (
-                      <span className="muted">—</span>
-                    ) : (
-                      <>
-                        <strong>{row.takenCount}</strong>
-                        <span className="muted">/{row.scheduledCount}</span>
-                      </>
-                    )}
-                  </td>
-                </tr>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </>
+              <th scope="col" className="col-score">{t('week.total')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.rows.map((row) => (
+              <tr key={row.id}>
+                <th scope="row">
+                  <span className="row-name">{row.name}</span>
+                </th>
+                {row.cells.map((cell) => (
+                  <td key={cell.date} className={`cell ${STATUS_CLASS[cell.status]}`}>
+                    <span className="cell-glyph" aria-hidden="true">
+                      {STATUS_GLYPH[cell.status]}
+                    </span>
+                    <span className="sr-only">{t(`week.legend.${cell.status}`) ?? ''}</span>
+                  </td>
+                ))}
+                <td className="col-score">
+                  <strong>{row.adherence}%</strong>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   )
 }
 
@@ -524,7 +390,7 @@ function FamilyView({ settings, today, busy, run }) {
 
   if (!draft) return <p className="muted pad">{t('common.loading')}</p>
 
-  const firstPending = today?.items.find((i) => i.status !== 'taken')
+  const firstPending = !today?.logged;
   const name = draft.caregiverName.trim() || t('family.namePlaceholder')
 
   function save() {
@@ -579,7 +445,7 @@ function FamilyView({ settings, today, busy, run }) {
       <div className={draft.enabled ? 'sms' : 'sms is-off'}>
         <div className="sms-from">{t('appName')}</div>
         <p className="sms-body">
-          {t('family.previewBody', { time: firstPending?.scheduledTime ?? '08:00' })}
+          {t('family.previewBody', { time: "Uxlamadi" })}
         </p>
       </div>
       <p className="hint">{draft.enabled ? t('family.previewNote') : t('family.off')}</p>
@@ -650,6 +516,150 @@ function WhyView() {
 }
 
 /* -------------------------------------------------------------------- data */
+
+
+
+function SettingsView({ busy, run }) {
+  const t = useT()
+  const { lang, setLang, theme, setTheme } = useLang()
+  const [flash, setFlash] = useState(null)
+  
+  const [draft, setDraft] = useState({ age: 30 })
+
+  useEffect(() => {
+    setDraft(api.settings())
+  }, [])
+
+  function say(msg) {
+    setFlash(msg)
+    setTimeout(() => setFlash(null), 2000)
+  }
+
+  function download() {
+    const blob = new Blob([api.exportJson()], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'vaqtida-data.json'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  function saveAge() {
+    run(async () => {
+      await api.saveSettings({ ...draft, age: Number(draft.age) || 30 })
+      say(t('family.saved'))
+    })
+  }
+
+  return (
+    <>
+      <section className="panel">
+        <h2>{t('add.name')}</h2>
+        <div className="family-form" style={{ marginBottom: '16px' }}>
+          <label>
+            <span>{t('add.name')} (Yosh)</span>
+            <input
+              type="number"
+              value={draft.age || ''}
+              placeholder={t('add.namePlaceholder')}
+              onChange={(e) => setDraft({ ...draft, age: e.target.value })}
+            />
+          </label>
+          <button type="button" className="primary sm" disabled={busy} onClick={saveAge} style={{ marginTop: '8px' }}>
+            {t('family.save')}
+          </button>
+        </div>
+      </section>
+
+      <section className="panel">
+        <h2>{t('settings.themeTitle')}</h2>
+        <p className="lede">{t('settings.themeNote')}</p>
+        <div className="seg" role="group" aria-label={t('settings.themeTitle')}>
+          {THEMES.map((id) => (
+            <button
+              key={id}
+              type="button"
+              className={theme === id ? 'seg-btn is-active' : 'seg-btn'}
+              aria-pressed={theme === id}
+              onClick={() => setTheme(id)}
+            >
+              <ThemeIcon id={id} />
+              {t(`settings.themes.${id}`)}
+            </button>
+          ))}
+        </div>
+
+        <h3>{t('settings.langTitle')}</h3>
+        <div className="seg" role="group" aria-label={t('settings.langTitle')}>
+          {LANGUAGES.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              className={lang === l.code ? 'seg-btn is-active' : 'seg-btn'}
+              aria-pressed={lang === l.code}
+              onClick={() => setLang(l.code)}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="panel">
+        <h2>{t('settings.dataTitle')}</h2>
+        <p className="lede">{t('settings.dataNote')}</p>
+        <div className="actions">
+          <button type="button" className="ghost sm" onClick={download}>
+            {t('settings.export')}
+          </button>
+          <button
+            type="button"
+            className="ghost sm"
+            disabled={busy}
+            onClick={() => run(async () => {
+              api.reset()
+              say(t('settings.restored'))
+            })}
+          >
+            {t('settings.reset')}
+          </button>
+          <button
+            type="button"
+            className="ghost sm danger"
+            disabled={busy}
+            onClick={() => {
+              if (!window.confirm(t('settings.clearConfirm'))) return
+              run(async () => {
+                api.clear()
+                say(t('settings.cleared'))
+              })
+            }}
+          >
+            {t('settings.clear')}
+          </button>
+          {flash && <span className="muted">{flash}</span>}
+        </div>
+      </section>
+
+      <DataView />
+    </>
+  )
+}
+
+function ThemeIcon({ id }) {
+  const paths = {
+    system: 'M3 5h14v9H3z M7 17h6',
+    light: 'M10 4v1 M10 15v1 M4 10H3 M17 10h-1 M5.6 5.6l.7.7 M13.7 13.7l.7.7 M14.4 5.6l-.7.7 M6.3 13.7l-.7.7',
+    dark: 'M15.5 11.5A6 6 0 0 1 8.5 4.5a6 6 0 1 0 7 7z',
+  }
+  return (
+    <svg viewBox="0 0 20 20" className="seg-ic" aria-hidden="true">
+      {id === 'light' && <circle cx="10" cy="10" r="3.4" />}
+      <path d={paths[id]} />
+    </svg>
+  )
+}
 
 function DataView() {
   const t = useT()

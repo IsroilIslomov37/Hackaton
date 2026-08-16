@@ -11,142 +11,122 @@ export const DEFAULT_LANG = 'uz'
 
 const base = {
   uz: {
-    appName: 'Vaqtida',
-    tagline: "Sizga moslashadigan dori eslatmasi",
+    appName: 'Uyquchi',
+    tagline: 'Sog‘lom uyqu rejimini shakllantiring',
 
     nav: { today: 'Bugun', week: 'Hafta', family: 'Oila', why: 'Nega biz', data: "Ma'lumotlar" },
 
     hero: {
-      badge: 'Dori qabulini kuzatish',
-      title: 'Eslatma sizga moslashadi,\nsiz eslatmaga emas',
-      body:
-        "Ko'pchilik dori eslatmalari ikkinchi kuni tashlab yuboriladi: ular bir marta kiritilgan vaqtda jiringlayveradi, hayot esa allaqachon boshqa ritmda. Vaqtida siz dorini aslida qachon ichayotganingizni ko'radi va eslatmani o'zi surishni taklif qiladi.",
-      cta: 'Bugungi ro‘yxat',
+      badge: 'Uyquni kuzatish',
+      title: 'Dori-darmonsiz,\ntabiiy uyqu',
+      body: 'Dunyodagi kattalarning taxminan 33 foizi to‘yib uxlamaydi. Uyqu muammosining eng yaxshi yechimi — dorilar emas, balki to‘g‘ri rejim. Uyquchi sizning uyqu jadvalingizni barqarorlashtirishga yordam beradi.',
+      cta: 'Uyquni qayd etish',
       ctaSecondary: 'Nega biz',
-      stat1: 'Ro‘yxatdan o‘tish shart emas',
-      stat2: 'Uch til',
-      stat3: 'Oila uchun bepul',
+      stat1: 'Dorisiz yechim',
+      stat2: 'Yoshga mos me’yorlar',
+      stat3: 'Foydali statistikalar',
     },
 
     today: {
       title: 'Bugun',
-      progress: '{done} / {total} qabul qilindi',
-      empty: "Hozircha bo'sh. Birinchi dorini qo'shing — boshlash uchun shu yetarli.",
-      take: 'Qabul qildim',
+      progress: 'Kunlik uyqu holati',
+      empty: "Bugungi uyqu hali qayd etilmagan.",
+      take: 'Qayd etildi',
       undo: 'bekor qilish',
-      takenAt: '{time} da qabul qilindi',
-      streak: 'Ketma-ket {n} kun',
-      streakNone: 'Bugundan boshlaymiz',
-      allDone: 'Bugungi hammasi bajarildi',
-      yourMeds: 'Sizning dorilaringiz',
+      takenAt: 'Uyqu qayd etildi',
+      streak: 'Ketma-ket {n} kun me’yorda',
+      streakNone: 'Me’yorni saqlashga harakat qiling',
+      allDone: 'Bugun to‘yib uxladingiz',
+      yourMeds: 'Uyqu tarixi',
       remove: 'olib tashlash',
     },
 
     add: {
-      title: "Dori qo'shish",
-      name: 'Nomi',
-      namePlaceholder: 'Magniy B6',
-      time: 'Vaqti',
-      note: 'Izoh — ixtiyoriy',
-      notePlaceholder: 'ovqatdan keyin',
-      submit: "Qo'shish",
-      hint: "Nomni o'zingiz o'ylab topasiz. «Ertalabki» deb yozsangiz ham bo'ladi — ilovaga shu yetarli.",
+      title: 'Uyquni qayd etish',
+      name: 'Yoshingiz',
+      namePlaceholder: 'Masalan: 25',
+      time: 'Uxlash vaqti',
+      note: 'Uyg‘onish vaqti',
+      notePlaceholder: '07:00',
+      submit: 'Saqlash',
+      hint: 'Yoshga qarab kerakli uyqu miqdori hisoblanadi.',
     },
 
     week: {
-      title: 'Hafta',
-      empty: "Dori qo'shing — bir necha kundan keyin bu yerda manzara paydo bo'ladi.",
-      suggestTitle: 'Eslatmani surib qo‘yaymizmi?',
-      suggestBody:
-        "«{name}» ni siz taxminan {suggested} da ichasiz, eslatma esa {current} da keladi. Bu {n} ta qabul bo'yicha ko'rinib turibdi.",
-      suggestAction: '{time} ga ko‘chirish',
-      suggestNote: "Qaror sizniki — ilova faqat ko'rsatadi.",
-      caption: 'Har bir nuqta — bir kun. Oxirgi 7 kundan {n} tasi.',
-      plan: 'reja {time}',
-      suggested: 'taklif {time}',
-      med: 'Dori',
+      title: 'Haftalik rejim',
+      empty: 'Hali ma’lumot yo‘q.',
+      suggestTitle: 'Tavsiya',
+      suggestBody: 'Siz uchun tavsiya etilgan uyqu me’yori: {n} soat atrofida.',
+      suggestAction: 'Rejimga amal qilish',
+      suggestNote: 'Doimiy bir vaqtda uxlashga odatlaning.',
+      caption: 'Har bir nuqta — bir kun.',
+      plan: 'reja',
+      suggested: 'tavsiya',
+      med: 'Uyqu',
       total: 'Natija',
-      legend: { taken: 'qabul qilindi', missed: "o'tkazib yuborildi", pending: 'bugun' },
-      tableCaption: "Oxirgi 7 kun ichidagi dori qabuli",
+      legend: { taken: 'me’yorda', missed: 'me’yordan kam/ko‘p', pending: 'bugun' },
+      tableCaption: 'Oxirgi 7 kun',
     },
 
     family: {
       title: 'Oila',
-      lede:
-        "Eng ko'p uchraydigan holat — «men unutdim» emas, «onam uzoqda, dorisini ichdimikan». Yaqin kishingiz ortiqcha qo'ng'iroqsiz xabardor bo'lib turadi.",
+      lede: 'Yaqinlaringizni xavotirga qo‘ymang. Agar kechgacha uxlamasangiz, ularga xabar boradi.',
       enable: 'Yaqin kishiga xabar berish',
-      nameLabel: 'Kim kuzatib boradi',
-      namePlaceholder: 'Dilnoza (qizim)',
-      delayLabel: 'Qancha vaqtdan keyin xabar berilsin',
-      minutes: '{n} daqiqa',
-      previewTitle: 'U shunday xabar oladi',
+      nameLabel: 'Kim xabardor bo‘ladi',
+      namePlaceholder: 'Onam',
+      delayLabel: 'Qachon xabar berilsin',
+      minutes: 'Me’yordan {n} daqiqa o‘tsa',
+      previewTitle: 'Xabar ko‘rinishi',
       previewTo: 'Kimga: {name}',
-      previewBody:
-        "Bugun {time} dagi dori hali belgilanmadi. Ehtimol, shunchaki unutilgandir.",
-      previewNote:
-        "Xabarda dori nomi ko'rsatilmaydi — faqat belgilanmagani aytiladi. Nimani ichayotganingiz sizning ishingiz.",
+      previewBody: 'Hali uxlashga yotmadi. Rejim buzilmoqda.',
+      previewNote: 'Faqat siz uxlashga yotmaganingiz haqida ketadi.',
       save: 'Saqlash',
       saved: 'Saqlandi',
-      off: "Hozir o'chirilgan. Yoqsangiz, yuqoridagi xabar yuboriladi.",
+      off: 'Hozir o‘chirilgan.',
     },
 
     why: {
       title: 'Nega biz',
-      lede:
-        "Dunyoda dori eslatmalari ko'p. Biz ular yaxshi bajarmaydigan uchta ishni qilamiz.",
+      lede: 'Uyqu muammosiga dorilar bilan yechim izlamang. Rejim — eng yaxshi shifo.',
       points: [
         {
-          title: "Eslatma o'zi moslashadi",
-          body:
-            "Odatdagi trekerlar siz kiritgan vaqtda jiringlaydi va shu vaqtda qolaveradi. Biz haqiqiy qabul vaqtini ko'ramiz va rejani surishni taklif qilamiz.",
+          title: 'Ilmiy yondashuv',
+          body: 'Yoshga mos ravishda (Masalan: kattalar 7-9 soat, o‘smirlar 8-10 soat) uyqu tavsiyalari.',
         },
         {
-          title: "O'zbek tilida",
-          body:
-            "Yirik ilovalarda o'zbek tili yo'q. Dori haqidagi ilova ona tilida bo'lishi kerak — ayniqsa uni keksa odam ishlatsa.",
+          title: 'Dorisiz yechim',
+          body: 'Magniy yoki uyqu dorilari o‘rniga, rejimni to‘g‘rilashga yordam beramiz.',
         },
         {
-          title: 'Oila bepul',
-          body:
-            "Yaqin kishini ulash — asosiy imkoniyat, qo'shimcha to'lov emas. Ko'p oilalar aynan shuning uchun ilovadan foydalanadi.",
+          title: 'Haqiqiy statistikalar',
+          body: 'Global miqyosda qancha odam uyqusizlikdan aziyat chekishini va siz ulardan qanday farq qilishingizni ko‘rasiz.',
         },
       ],
-      tableTitle: 'Farqi qisqacha',
-      colUs: 'Vaqtida',
-      colThem: 'Odatdagi treker',
+      tableTitle: 'Bizning farqimiz',
+      colUs: 'Uyquchi',
+      colThem: 'Boshqa trekerlar',
       rows: [
-        ['Eslatma vaqti', "Haqiqiy qabulga qarab suriladi", 'Bir marta kiritiladi'],
-        ["O'zbek tili", 'Asosiy til', "Yo'q"],
-        ['Oilaviy kuzatuv', 'Bepul', "Ko'pincha pullik"],
-        ["Ro'yxatdan o'tish", 'Shart emas', 'Talab qilinadi'],
-        ["Saqlanadigan ma'lumot", 'Nomi va vaqti', 'Profil, tashxis, statistika'],
+        ['Asosiy yondashuv', 'Tabiiy rejim', 'Dorilar/meditatsiya'],
+        ['Ma’lumot', 'Yoshga mos ilmga asoslangan', 'Umumiy'],
       ],
-      honest:
-        "Halol bo'lamiz: yirik ilovalarda bizda yo'q narsalar ko'p — dorilar bazasi, retsept skaneri, shifokor bilan integratsiya. Biz bitta odatni oxirigacha olib borishni tanladik.",
+      honest: 'Sog‘lom uyqu uchun dori emas, iroda kerak.',
     },
 
     data: {
       title: 'Nimani saqlaymiz',
-      lede: "Sog'liq ma'lumoti nozik narsa, shuning uchun ro'yxat qisqa va to'liq.",
+      lede: 'Ma’lumotlaringiz faqat o‘zingiz uchun.',
       items: [
         {
-          t: 'Siz kiritgan nom',
-          d: "Aynan siz yozgan satr. Biz uni ma'lumotnomalar bilan solishtirmaymiz va bu qanday dori ekanini aniqlamaymiz.",
-        },
-        {
-          t: "Eslatma vaqti va «Qabul qildim» bosilgan vaqt",
-          d: "Faqat shu narsa reja hayotdan ajralib ketganini payqashga imkon beradi.",
+          t: 'Yoshingiz va uyqu vaqti',
+          d: 'Faqatgina normani hisoblash uchun.',
         },
       ],
-      dontTitle: 'Nimani saqlamaymiz va qilmaymiz',
+      dontTitle: 'Nima qilmaymiz',
       dont: [
-        "Tashxis, alomat, yosh va jinsni so'ramaymiz",
-        'Tashxis qo‘ymaymiz va doza maslahat bermaymiz — bu shifokorning ishi',
-        "Analitika ulamaymiz va ma'lumotni uchinchi shaxsga bermaymiz",
-        "Ro'yxatdan o'tish talab qilmaymiz: pochta ham, telefon ham kerak emas",
+        'Shaxsiy ma’lumotlar yig‘ilmaydi',
+        'Dorilar tavsiya qilinmaydi',
       ],
-      hint:
-        "Dori nomining o'zi odam haqida u aytishga tayyor bo'lgandan ko'ra ko'proq narsani aytib beradi. Shuning uchun maydon erkin: «ertalabki» ham ishlaydi.",
+      hint: 'Uyquchi mutlaqo xavfsiz va maxfiy.',
     },
 
     common: { loading: 'Yuklanmoqda…', close: 'Yopish' },
@@ -154,284 +134,109 @@ const base = {
   },
 
   ru: {
-    appName: 'Vaqtida',
-    tagline: 'Напоминание о лекарствах, которое подстраивается под вас',
-
+    appName: 'Uyquchi',
+    tagline: 'Здоровый режим сна без таблеток',
     nav: { today: 'Сегодня', week: 'Неделя', family: 'Семья', why: 'Почему мы', data: 'Данные' },
-
     hero: {
-      badge: 'Контроль приёма лекарств',
-      title: 'Напоминание подстраивается\nпод вас, а не наоборот',
-      body:
-        'Большинство трекеров бросают на второй день: они звонят в то время, которое человек вписал однажды, а жизнь давно идёт иначе. Vaqtida смотрит, когда вы принимаете лекарство на самом деле, и сам предлагает сдвинуть напоминание.',
-      cta: 'Список на сегодня',
+      badge: 'Трекер сна',
+      title: 'Здоровый сон\nбез медикаментов',
+      body: 'Около 33% взрослых в мире недосыпают. Лучшее решение — не таблетки, а режим. Uyquchi поможет.',
+      cta: 'Отметить сон',
       ctaSecondary: 'Почему мы',
-      stat1: 'Без регистрации',
-      stat2: 'Три языка',
-      stat3: 'Семья бесплатно',
+      stat1: 'Без таблеток',
+      stat2: 'Нормы по возрасту',
+      stat3: 'Глобальная статистика',
     },
-
     today: {
-      title: 'Сегодня',
-      progress: '{done} из {total} принято',
-      empty: 'Пока пусто. Добавьте первый препарат — этого хватит, чтобы начать.',
-      take: 'Принял',
-      undo: 'отменить',
-      takenAt: 'принято в {time}',
-      streak: '{n} дней подряд',
-      streakNone: 'Начинаем сегодня',
-      allDone: 'На сегодня всё',
-      yourMeds: 'Ваши препараты',
-      remove: 'убрать',
+      title: 'Сегодня', progress: 'Статус сна', empty: 'Сон еще не отмечен.', take: 'Сохранено',
+      undo: 'отменить', takenAt: 'Отмечено', streak: '{n} дней в норме', streakNone: 'Начните сегодня',
+      allDone: 'Отличный сон', yourMeds: 'История сна', remove: 'удалить',
     },
-
     add: {
-      title: 'Добавить препарат',
-      name: 'Название',
-      namePlaceholder: 'Магний B6',
-      time: 'Время',
-      note: 'Заметка — необязательно',
-      notePlaceholder: 'после еды',
-      submit: 'Добавить',
-      hint: 'Название придумываете вы. Можно написать «утренние» — приложению этого достаточно.',
+      title: 'Отметить сон', name: 'Возраст', namePlaceholder: 'Например: 25', time: 'Время сна',
+      note: 'Пробуждение', notePlaceholder: '07:00', submit: 'Сохранить', hint: 'Считаем норму по возрасту.',
     },
-
     week: {
-      title: 'Неделя',
-      empty: 'Добавьте препарат — через несколько дней здесь появится картина.',
-      suggestTitle: 'Сдвинуть напоминание?',
-      suggestBody:
-        '«{name}» вы принимаете примерно в {suggested}, а напоминание приходит в {current}. Это видно по {n} приёмам.',
-      suggestAction: 'Перенести на {time}',
-      suggestNote: 'Решаете вы — приложение только показывает.',
-      caption: 'Каждая точка — один день. {n} из последних 7.',
-      plan: 'план {time}',
-      suggested: 'предлагаем {time}',
-      med: 'Препарат',
-      total: 'Итог',
-      legend: { taken: 'принято', missed: 'пропущено', pending: 'сегодня' },
-      tableCaption: 'Приём препаратов за последние 7 дней',
+      title: 'Неделя', empty: 'Нет данных.', suggestTitle: 'Совет', suggestBody: 'Ваша норма сна: {n} часов.',
+      suggestAction: 'Соблюдать режим', suggestNote: 'Старайтесь спать в одно время.', caption: 'Точка — один день.',
+      plan: 'план', suggested: 'совет', med: 'Сон', total: 'Итог',
+      legend: { taken: 'норма', missed: 'недостаток', pending: 'сегодня' }, tableCaption: 'Последние 7 дней',
     },
-
     family: {
-      title: 'Семья',
-      lede:
-        'Самый частый сценарий — не «я забыл», а «мама далеко, приняла ли она лекарство». Близкий человек остаётся в курсе без лишних звонков.',
-      enable: 'Сообщать близкому',
-      nameLabel: 'Кто присматривает',
-      namePlaceholder: 'Дильноза (дочь)',
-      delayLabel: 'Через сколько сообщать',
-      minutes: '{n} минут',
-      previewTitle: 'Вот что он получит',
-      previewTo: 'Кому: {name}',
-      previewBody:
-        'Приём лекарства на {time} сегодня пока не отмечен. Возможно, просто забыли.',
-      previewNote:
-        'В сообщении нет названия препарата — только факт, что приём не отмечен. Что именно вы принимаете, остаётся вашим делом.',
-      save: 'Сохранить',
-      saved: 'Сохранено',
-      off: 'Сейчас выключено. Если включить, уйдёт сообщение выше.',
+      title: 'Семья', lede: 'Не заставляйте близких волноваться. Если вы не спите, мы им сообщим.',
+      enable: 'Сообщать близкому', nameLabel: 'Кто следит', namePlaceholder: 'Мама',
+      delayLabel: 'Когда сообщать', minutes: 'Отклонение {n} мин', previewTitle: 'Они получат это',
+      previewTo: 'Кому: {name}', previewBody: 'Еще не спит. Режим нарушается.', previewNote: 'Только факт бодрствования.',
+      save: 'Сохранить', saved: 'Сохранено', off: 'Выключено.',
     },
-
     why: {
-      title: 'Почему мы',
-      lede: 'Трекеров лекарств в мире много. Мы делаем три вещи, которые они делают плохо.',
+      title: 'Почему мы', lede: 'Режим лучше снотворных.',
       points: [
-        {
-          title: 'Напоминание подстраивается само',
-          body:
-            'Обычные трекеры звонят в заданное время и продолжают звонить в него же. Мы видим реальное время приёма и предлагаем сдвинуть план.',
-        },
-        {
-          title: 'На узбекском языке',
-          body:
-            'У крупных приложений узбекского нет. Приложение про лекарства должно быть на родном языке — особенно если им пользуется пожилой человек.',
-        },
-        {
-          title: 'Семья бесплатно',
-          body:
-            'Подключить близкого — основная возможность, а не платная надстройка. Многие семьи приходят именно за этим.',
-        },
+        { title: 'Научный подход', body: 'Рекомендации сна в зависимости от возраста.' },
+        { title: 'Без таблеток', body: 'Никакого магния, только режим.' },
+        { title: 'Статистика', body: 'Узнайте, как спит остальной мир.' },
       ],
-      tableTitle: 'Разница коротко',
-      colUs: 'Vaqtida',
-      colThem: 'Обычный трекер',
-      rows: [
-        ['Время напоминания', 'Сдвигается по реальному приёму', 'Задаётся один раз'],
-        ['Узбекский язык', 'Основной', 'Нет'],
-        ['Семейный присмотр', 'Бесплатно', 'Чаще платно'],
-        ['Регистрация', 'Не нужна', 'Требуется'],
-        ['Что хранится', 'Название и время', 'Профиль, диагноз, статистика'],
-      ],
-      honest:
-        'Будем честны: у крупных приложений есть многое, чего нет у нас — база препаратов, сканер рецептов, интеграция с врачом. Мы выбрали довести до конца одну привычку.',
+      tableTitle: 'Разница', colUs: 'Uyquchi', colThem: 'Другие трекеры',
+      rows: [['Подход', 'Естественный режим', 'Таблетки/Медитации']], honest: 'Здоровый сон требует воли, а не лекарств.',
     },
-
     data: {
-      title: 'Что мы храним',
-      lede: 'Данные о здоровье — вещь деликатная, поэтому список короткий и полный.',
-      items: [
-        {
-          t: 'Название, которое вы ввели',
-          d: 'Ровно та строка, что вы написали. Мы не сверяем её со справочниками и не выясняем, от чего это лекарство.',
-        },
-        {
-          t: 'Время напоминания и время нажатия «Принял»',
-          d: 'Только это и позволяет заметить, что план разошёлся с жизнью.',
-        },
-      ],
-      dontTitle: 'Чего мы не храним и не делаем',
-      dont: [
-        'Не спрашиваем диагноз, симптомы, возраст и пол',
-        'Не ставим диагнозов и не советуем дозировки — это к врачу',
-        'Не подключаем аналитику и не передаём данные третьим лицам',
-        'Не требуем регистрации: нет почты, нет телефона',
-      ],
-      hint:
-        'Название препарата само по себе способно рассказать о человеке больше, чем он готов сообщить. Поэтому поле свободное: «утренние» работает не хуже.',
+      title: 'Что храним', lede: 'Всё локально.', items: [{ t: 'Возраст и сон', d: 'Для расчета нормы.' }],
+      dontTitle: 'Чего не делаем', dont: ['Не собираем личные данные', 'Не советуем лекарства'], hint: 'Приложение безопасно.',
     },
-
-    common: { loading: 'Загружаем…', close: 'Закрыть' },
+    common: { loading: 'Загрузка…', close: 'Закрыть' },
     weekdays: ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'],
   },
 
   en: {
-    appName: 'Vaqtida',
-    tagline: 'A medication reminder that adapts to you',
-
+    appName: 'Uyquchi',
+    tagline: 'Healthy sleep without pills',
     nav: { today: 'Today', week: 'Week', family: 'Family', why: 'Why us', data: 'Data' },
-
     hero: {
-      badge: 'Medication adherence',
-      title: 'The reminder adapts to you,\nnot the other way around',
-      body:
-        'Most trackers are abandoned by day two: they fire at the time you typed in once, long after real life moved on. Vaqtida watches when you actually take the dose and offers to move the reminder itself.',
-      cta: "Today's list",
+      badge: 'Sleep Tracker',
+      title: 'Natural sleep\nno medication',
+      body: 'About 33% of adults globally are sleep deprived. The best solution is a healthy routine, not pills. Uyquchi helps you fix your schedule naturally.',
+      cta: 'Log Sleep',
       ctaSecondary: 'Why us',
-      stat1: 'No sign-up',
-      stat2: 'Three languages',
-      stat3: 'Family included',
+      stat1: 'Pill-free',
+      stat2: 'Age-based targets',
+      stat3: 'Real global stats',
     },
-
     today: {
-      title: 'Today',
-      progress: '{done} of {total} taken',
-      empty: 'Nothing here yet. Add your first medication — that is enough to start.',
-      take: 'Taken',
-      undo: 'undo',
-      takenAt: 'taken at {time}',
-      streak: '{n} days in a row',
-      streakNone: 'Starting today',
-      allDone: 'All done for today',
-      yourMeds: 'Your medications',
-      remove: 'remove',
+      title: 'Today', progress: 'Daily Status', empty: 'No sleep logged yet.', take: 'Logged',
+      undo: 'undo', takenAt: 'Logged at', streak: '{n} days on target', streakNone: 'Start today',
+      allDone: 'Well rested', yourMeds: 'Sleep history', remove: 'remove',
     },
-
     add: {
-      title: 'Add a medication',
-      name: 'Name',
-      namePlaceholder: 'Magnesium B6',
-      time: 'Time',
-      note: 'Note — optional',
-      notePlaceholder: 'after a meal',
-      submit: 'Add',
-      hint: 'You choose the name. "Morning ones" works fine — that is all the app needs.',
+      title: 'Log Sleep', name: 'Age', namePlaceholder: 'E.g. 25', time: 'Bedtime',
+      note: 'Wake time', notePlaceholder: '07:00', submit: 'Save', hint: 'We use age to calculate targets.',
     },
-
     week: {
-      title: 'Week',
-      empty: 'Add a medication — a picture will appear here in a few days.',
-      suggestTitle: 'Move the reminder?',
-      suggestBody:
-        'You take "{name}" at around {suggested}, but the reminder arrives at {current}. This is based on {n} doses.',
-      suggestAction: 'Move to {time}',
-      suggestNote: 'Your call — the app only shows.',
-      caption: 'Each dot is one day. {n} of the last 7.',
-      plan: 'plan {time}',
-      suggested: 'suggested {time}',
-      med: 'Medication',
-      total: 'Total',
-      legend: { taken: 'taken', missed: 'missed', pending: 'today' },
-      tableCaption: 'Doses over the last 7 days',
+      title: 'Week', empty: 'No data yet.', suggestTitle: 'Suggestion', suggestBody: 'Your recommended sleep: {n} hours.',
+      suggestAction: 'Keep routine', suggestNote: 'Try to sleep at the same time.', caption: 'Each dot is a day.',
+      plan: 'plan', suggested: 'suggestion', med: 'Sleep', total: 'Total',
+      legend: { taken: 'on target', missed: 'missed', pending: 'today' }, tableCaption: 'Last 7 days',
     },
-
     family: {
-      title: 'Family',
-      lede:
-        'The common case is not "I forgot" but "mum lives far away — did she take it?". A relative stays informed without extra phone calls.',
-      enable: 'Notify a relative',
-      nameLabel: 'Who keeps an eye out',
-      namePlaceholder: 'Dilnoza (daughter)',
-      delayLabel: 'Notify after',
-      minutes: '{n} minutes',
-      previewTitle: 'This is what they receive',
-      previewTo: 'To: {name}',
-      previewBody: "Today's {time} dose has not been marked yet. Probably just forgotten.",
-      previewNote:
-        'The message carries no medication name — only that a dose is unmarked. What you take stays your business.',
-      save: 'Save',
-      saved: 'Saved',
-      off: 'Currently off. Turn it on and the message above goes out.',
+      title: 'Family', lede: 'Let loved ones know if you are staying up too late.',
+      enable: 'Notify relative', nameLabel: 'Who to notify', namePlaceholder: 'Mom',
+      delayLabel: 'When to notify', minutes: 'After {n} mins late', previewTitle: 'They will see this',
+      previewTo: 'To: {name}', previewBody: 'Still awake. Routine disrupted.', previewNote: 'Only notifies if you are awake late.',
+      save: 'Save', saved: 'Saved', off: 'Currently off.',
     },
-
     why: {
-      title: 'Why us',
-      lede: 'There are many medication reminders. We do three things they do poorly.',
+      title: 'Why us', lede: 'A good routine is better than medication.',
       points: [
-        {
-          title: 'The reminder adapts itself',
-          body:
-            'Ordinary trackers fire at a fixed time and keep firing there. We see the real time of each dose and offer to move the plan.',
-        },
-        {
-          title: 'In Uzbek',
-          body:
-            'Major apps have no Uzbek. An app about medication should speak the native language — especially when an older person uses it.',
-        },
-        {
-          title: 'Family included',
-          body:
-            'Connecting a relative is a core feature, not a paid add-on. For many families that is the whole reason to install it.',
-        },
+        { title: 'Science based', body: 'Age-specific CDC recommendations.' },
+        { title: 'Pill-free', body: 'No magnesium, just habit building.' },
+        { title: 'Global stats', body: 'See how the rest of the world sleeps.' },
       ],
-      tableTitle: 'The difference, briefly',
-      colUs: 'Vaqtida',
-      colThem: 'A typical tracker',
-      rows: [
-        ['Reminder time', 'Shifts with real behaviour', 'Set once'],
-        ['Uzbek language', 'Primary', 'None'],
-        ['Family oversight', 'Free', 'Usually paid'],
-        ['Sign-up', 'Not required', 'Required'],
-        ['What is stored', 'Name and time', 'Profile, diagnosis, analytics'],
-      ],
-      honest:
-        'To be fair: the big apps have plenty we do not — drug databases, prescription scanning, clinician integration. We chose to carry one habit all the way through.',
+      tableTitle: 'Differences', colUs: 'Uyquchi', colThem: 'Other trackers',
+      rows: [['Approach', 'Natural routine', 'Pills/Meditation']], honest: 'Sleep requires discipline, not drugs.',
     },
-
     data: {
-      title: 'What we store',
-      lede: 'Health data is delicate, so the list is short and complete.',
-      items: [
-        {
-          t: 'The name you typed',
-          d: 'Exactly the string you wrote. We do not match it against any drug reference or work out what it treats.',
-        },
-        {
-          t: 'The reminder time and when you pressed "Taken"',
-          d: 'That alone is what makes it possible to notice the plan drifting from life.',
-        },
-      ],
-      dontTitle: 'What we do not store or do',
-      dont: [
-        'We do not ask for diagnosis, symptoms, age or gender',
-        'We do not diagnose or advise on dosage — that is for a doctor',
-        'No analytics, no sharing with third parties',
-        'No account required: no email, no phone number',
-      ],
-      hint:
-        'A medication name alone can say more about a person than they agreed to share. So the field is free text: "morning ones" works just as well.',
+      title: 'What we store', lede: 'Local only.', items: [{ t: 'Age and sleep times', d: 'To calculate your target.' }],
+      dontTitle: 'What we don’t do', dont: ['No personal data', 'No drug recommendations'], hint: 'Fully private.',
     },
-
     common: { loading: 'Loading…', close: 'Close' },
     weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   },

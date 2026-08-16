@@ -1,13 +1,13 @@
-/** Local-time date key, YYYY-MM-DD. Sorts lexicographically, which /api/week relies on. */
+/** Local-time date key, YYYY-MM-DD. Sorts lexicographically, which the week views rely on. */
 export function dateKey(value) {
   const d = value instanceof Date ? value : new Date(value)
   const pad = (n) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-/** Accepts a Date or an "HH:MM" string; returns minutes since local midnight. */
+/** Accepts a Date, an ISO string or "HH:MM"; returns minutes since local midnight. */
 export function minutesOfDay(value) {
-  if (typeof value === 'string') {
+  if (typeof value === 'string' && /^\d{2}:\d{2}$/.test(value)) {
     const [h, m] = value.split(':').map(Number)
     return h * 60 + m
   }
@@ -41,4 +41,13 @@ export function lastNDates(n) {
     out.push(dateKey(d))
   }
   return out
+}
+
+/**
+ * Bedtimes near midnight straddle the day boundary; shifting the late-evening
+ * ones negative keeps a median meaningful instead of averaging 23:40 with
+ * 00:20 into midday.
+ */
+export function normaliseBedtimes(minutes) {
+  return minutes.map((m) => (m > 12 * 60 ? m - 1440 : m))
 }
