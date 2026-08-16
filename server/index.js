@@ -4,10 +4,15 @@ import cors from 'cors'
 import { ObjectId } from 'mongodb'
 import { getDb } from './db.js'
 import { dateKey, minutesOfDay, medianMinutes, formatHHMM, lastNDates } from './time.js'
+import { sleepRouter } from './sleep.js'
+import { statsRouter } from './stats.js'
 
 const app = express()
 app.use(cors())
 app.use(express.json())
+
+app.use('/api', sleepRouter)
+app.use('/api', statsRouter)
 
 // A suggestion needs this many observed doses before it is worth showing,
 // and the gap has to be big enough that shifting the reminder is meaningful.
@@ -132,6 +137,36 @@ async function ensureTodayDoses(db, meds, today) {
   return existing
 }
 
+/**
+ * Consecutive fully-kept days ending yesterday. Today is excluded on purpose:
+ * a day still in progress should not be able to break a streak.
+ */
+async function computeStreak(db, meds) {
+  if (meds.length === 0) return 0
+
+  const window = lastNDates(30)
+  const doses = await db
+    .collection('doses')
+    .find({ date: { $in: window }, medicationId: { $in: meds.map((m) => m._id) } })
+    .toArray()
+
+  const takenPerDay = new Map()
+  for (const dose of doses) {
+    if (dose.takenAt) takenPerDay.set(dose.date, (takenPerDay.get(dose.date) ?? 0) + 1)
+  }
+
+  const startedOn = meds.map((m) => dateKey(m.createdAt ?? new Date()))
+  let streak = 0
+  for (let i = window.length - 2; i >= 0; i--) {
+    const date = window[i]
+    const due = startedOn.filter((s) => date >= s).length
+    if (due === 0) break
+    if ((takenPerDay.get(date) ?? 0) < due) break
+    streak++
+  }
+  return streak
+}
+
 app.get('/api/today', async (_req, res) => {
   const db = await getDb()
   const today = dateKey(new Date())
@@ -146,6 +181,7 @@ app.get('/api/today', async (_req, res) => {
 
   res.json({
     date: today,
+    streak: await computeStreak(db, meds),
     items: meds.map((m) => {
       const dose = byMed.get(String(m._id))
       return {
@@ -274,6 +310,39 @@ function buildSuggestion(med, samples) {
     basedOn: samples.length,
   }
 }
+
+// ---------------------------------------------------------------- settings
+
+const SETTINGS_ID = 'family'
+const DEFAULT_SETTINGS = { enabled: false, caregiverName: '', notifyAfterMinutes: 60 }
+
+app.get('/api/settings', async (_req, res) => {
+  const db = await getDb()
+  const doc = await db.collection('settings').findOne({ _id: SETTINGS_ID })
+  res.json({ ...DEFAULT_SETTINGS, ...(doc ?? {}), _id: undefined })
+})
+
+app.patch('/api/settings', async (req, res) => {
+  const patch = {}
+  if (req.body.enabled !== undefined) patch.enabled = Boolean(req.body.enabled)
+  if (req.body.caregiverName !== undefined) {
+    patch.caregiverName = String(req.body.caregiverName).trim().slice(0, 60)
+  }
+  if (req.body.notifyAfterMinutes !== undefined) {
+    const n = Number(req.body.notifyAfterMinutes)
+    if (!Number.isFinite(n) || n < 15 || n > 480) {
+      return res.status(400).json({ error: 'notifyAfterMinutes must be between 15 and 480' })
+    }
+    patch.notifyAfterMinutes = Math.round(n)
+  }
+
+  const db = await getDb()
+  await db
+    .collection('settings')
+    .updateOne({ _id: SETTINGS_ID }, { $set: patch }, { upsert: true })
+  const doc = await db.collection('settings').findOne({ _id: SETTINGS_ID })
+  res.json({ ...DEFAULT_SETTINGS, ...doc, _id: undefined })
+})
 
 app.use((err, _req, res, _next) => {
   console.error(err)

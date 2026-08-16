@@ -1,8 +1,10 @@
+import { useT } from './i18n'
+
 const W = 640
-const H = 132
-const PAD_L = 12
-const PAD_R = 12
-const AXIS_Y = 96
+const H = 138
+const PAD_L = 14
+const PAD_R = 14
+const AXIS_Y = 100
 
 function formatHHMM(minutes) {
   const t = ((Math.round(minutes) % 1440) + 1440) % 1440
@@ -10,12 +12,18 @@ function formatHHMM(minutes) {
   return `${pad(Math.floor(t / 60))}:${pad(t % 60)}`
 }
 
+function minutesFrom(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number)
+  return h * 60 + m
+}
+
 /**
- * One dot per day, placed on a time-of-day axis, against the planned time.
- * The whole argument of the app is visible here: the dots sit to one side of
- * the plan line, consistently, so the plan is what should move.
+ * One dot per day on a time-of-day axis, against the planned time. The whole
+ * argument of the product is visible here: the dots sit to one side of the
+ * plan line, consistently, so it is the plan that should move.
  */
 export default function DriftPlot({ row }) {
+  const t = useT()
   const taken = row.cells.filter((c) => c.status === 'taken')
   if (taken.length < 2) return null
 
@@ -38,56 +46,43 @@ export default function DriftPlot({ row }) {
             <rect
               className="drift-band"
               x={Math.min(planX, suggestedX)}
-              y={28}
+              y={30}
               width={Math.abs(suggestedX - planX)}
-              height={AXIS_Y - 28}
+              height={AXIS_Y - 30}
+              rx="4"
             />
-            <line className="drift-suggested" x1={suggestedX} y1={28} x2={suggestedX} y2={AXIS_Y} />
-            <text className="drift-label drift-label-suggested" x={suggestedX} y={20}>
-              предлагаем {row.suggestion.suggestedTime}
+            <line className="drift-suggested" x1={suggestedX} y1={30} x2={suggestedX} y2={AXIS_Y} />
+            <text className="drift-label drift-label-suggested" x={suggestedX} y={21}>
+              {t('week.suggested', { time: row.suggestion.suggestedTime })}
             </text>
           </g>
         )}
 
-        <line className="drift-plan" x1={planX} y1={28} x2={planX} y2={AXIS_Y} />
-        <text className="drift-label" x={planX} y={20}>
-          план {row.scheduledTime}
+        <line className="drift-plan" x1={planX} y1={30} x2={planX} y2={AXIS_Y} />
+        <text className="drift-label" x={planX} y={21}>
+          {t('week.plan', { time: row.scheduledTime })}
         </text>
 
         {taken.map((cell) => (
-          <circle
-            key={cell.date}
-            className="drift-dot"
-            cx={x(cell.takenMinutes)}
-            cy={AXIS_Y - 22}
-            r={6}
-          >
+          <circle key={cell.date} className="drift-dot" cx={x(cell.takenMinutes)} cy={AXIS_Y - 24} r={7}>
             <title>
-              {cell.date}: принято в {formatHHMM(cell.takenMinutes)}
+              {cell.date} — {formatHHMM(cell.takenMinutes)}
             </title>
           </circle>
         ))}
 
-        <text className="drift-tick" x={PAD_L} y={AXIS_Y + 18}>
+        <text className="drift-tick" x={PAD_L} y={AXIS_Y + 19}>
           {formatHHMM(lo)}
         </text>
-        <text className="drift-tick drift-tick-end" x={W - PAD_R} y={AXIS_Y + 18}>
+        <text className="drift-tick drift-tick-end" x={W - PAD_R} y={AXIS_Y + 19}>
           {formatHHMM(hi)}
         </text>
       </svg>
-      <figcaption>
-        Каждая точка — один день. {taken.length} из последних 7.
-      </figcaption>
+      <figcaption>{t('week.caption', { n: taken.length })}</figcaption>
     </figure>
   )
 }
 
-function minutesFrom(hhmm) {
-  const [h, m] = hhmm.split(':').map(Number)
-  return h * 60 + m
-}
-
 function ariaLabel(row, taken) {
-  const times = taken.map((c) => formatHHMM(c.takenMinutes)).join(', ')
-  return `${row.name}: план ${row.scheduledTime}. Фактическое время приёма: ${times}.`
+  return `${row.name}: ${row.scheduledTime} — ${taken.map((c) => formatHHMM(c.takenMinutes)).join(', ')}`
 }

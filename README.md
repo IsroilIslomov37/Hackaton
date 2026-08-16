@@ -1,67 +1,87 @@
-# Вовремя
+# Vaqtida
 
-Напоминание о приёме лекарств, которое подстраивается под человека, а не наоборот.
+Uyqu, dori va suv — bitta odat platformasi. Eslatma odamga moslashadi, aksincha emas.
 
-## Идея
+Interfeys uch tilda: **o'zbekcha** (asosiy), ruscha, inglizcha.
 
-Трекеры таблеток бросают на второй день, потому что они напоминают в то время,
-которое человек однажды вписал, и продолжают напоминать в него же — даже когда
-жизнь давно идёт по другому расписанию. Уведомление в 08:00 превращается в шум,
-который отклоняют не глядя.
+## Asosiy g'oya
 
-«Вовремя» смотрит, когда таблетку принимают **на самом деле**. Если неделю подряд
-кнопка «Принял» нажимается в 09:40, а напоминание приходит в 08:00, приложение
-предлагает сдвинуть напоминание. Не человека к плану, а план к человеку.
+Odatiy trekerlar ikkinchi kuni tashlab yuboriladi: ular bir marta kiritilgan
+vaqtda jiringlayveradi, hayot esa allaqachon boshqa ritmda. Vaqtida qachon
+dori **aslida** ichilganini va qachon **aslida** uxlanganini ko'radi, so'ng
+rejani surishni taklif qiladi.
 
-Поэтому первый день и седьмой выглядят по-разному: в первый день это обычный
-список, к седьмому — накопленная картина и конкретное предложение.
+Shuning uchun birinchi kun bilan yettinchi kun bir xil ko'rinmaydi: birinchi
+kuni bu oddiy ro'yxat, yettinchi kuniga to'plangan manzara va aniq taklif.
 
-## Что видит пользователь
+## Ekranlar
 
-| Экран | Назначение |
+| Ekran | Nima qiladi |
 |---|---|
-| **Сегодня** | Список на день, кнопка «Принял» — фиксирует фактическое время |
-| **Неделя** | Сетка 7 дней, процент соблюдения, график расхождения и предложение сдвига |
-| **Данные** | Что хранится и что не хранится — открытым текстом |
+| **Bugun** | Suv (bir bosishda +250 ml), dorilar ro'yxati, «Qabul qildim» |
+| **Uyqu** | Haftalik grafik, 7–9 soat me'yori, seriya, dorisiz odatlar |
+| **Hafta** | Dori qabuli setkasi va eslatmani surish taklifi |
+| **Do'kon** | Rejimga amal qilgani uchun tangalar va ularni sarflash |
+| **Statistika** | Manbali ochiq raqamlar + modellashtirilgan prognoz |
+| **G'amxo'rlik** | Oila nazorati; shifokor maslahati (ishlab chiqilmoqda) |
+| **Plus** | 7 kun bepul, keyin $9/oy yoki $90/yil |
+| **Nega biz** | Yirik ilovalardan farqi |
+| **Ma'lumotlar** | Nima saqlanadi va nima saqlanmaydi |
 
-## Границы
+## Chegaralar — ataylab qo'yilgan
 
-Приложение не ставит диагнозов, не советует дозировки и не интерпретирует
-показатели. Оно оперирует только двумя фактами: когда напоминание запланировано
-и когда пользователь отметил приём. Всё остальное — к врачу.
+Bu jiddiy qismi, chunki mahsulot sog'liq sohasida.
 
-Название препарата вводится свободной строкой и никуда не сверяется: подойдёт
-«утренние». Это осознанное решение — перечень лекарств рассказывает о человеке
-больше, чем он обычно готов сообщить.
+**Tashxis qo'yilmaydi, davolash taklif qilinmaydi.** Ilova faqat ikki faktga
+tayanadi: reja qachon va foydalanuvchi qachon belgiladi. Qolgani shifokorning
+ishi. «Dorisiz odatlar» bo'limi — turmush tarzi bo'yicha keng tarqalgan
+tavsiyalar, davolash usuli emas, va u hech qachon buyurilgan dorini bekor
+qilishni taklif qilmaydi.
 
-## Запуск
+**Statistika o'ylab topilmaydi.** «Dunyoda uyqu holati» bo'limidagi har bir
+raqamda manba ko'rsatilgan (CDC, AASM). Platforma foydalanuvchilarining
+natijasini ko'rsatuvchi grafik — **model**, o'lchov emas, va sahifada shunday
+deb yozilgan. Bizda hali foydalanuvchilar guruhi yo'q, shuning uchun uni
+o'lchangan natija sifatida ko'rsatish soxta dalil bo'lardi.
+
+**Shifokor xizmati hali yo'q.** «Birinchi qabul bepul» — rejalashtirilgan
+imkoniyat va shunday belgilangan. Bizda shifokorlar tarmog'i yo'q ekan, uni
+ishlaydigan xizmat sifatida taqdim etmaymiz.
+
+**To'lov tizimi ulanmagan.** Reja tanlash faqat qaysi reja kerakligini eslab
+qoladi. Hech qayerda karta ma'lumotlari so'ralmaydi.
+
+## Ishga tushirish
 
 ```bash
 npm install
-cp .env.example .env    # заполнить доступы к MongoDB
-npm run db:ping         # проверить связь с базой
-npm run db:seed         # засеять неделю демо-данных
+cp .env.example .env    # MongoDB kirish ma'lumotlarini to'ldiring
+npm run db:ping         # ulanishni tekshirish
+npm run db:seed         # bir haftalik demo ma'lumot
 ```
 
-Дальше в двух терминалах:
+Ikkita terminalda:
 
 ```bash
-npm run server          # API на :3000
-npm run dev             # интерфейс на :5173
+npm run server          # API :3000
+npm run dev             # interfeys :5173
 ```
 
-Vite проксирует `/api` на бэкенд, так что отдельная настройка CORS для разработки
-не нужна.
+Vite `/api` ni backendga uzatadi, shuning uchun ishlab chiqish uchun alohida
+CORS sozlash kerak emas.
 
-## Как это устроено
+## Texnik tuzilishi
 
-- **Фронтенд** — React 19 + Vite, без UI-библиотек
-- **Бэкенд** — Express 5, MongoDB Atlas
-- **Коллекции** — `medications` (что и во сколько) и `doses` (по записи на день)
+- **Frontend** — React 19 + Vite, UI kutubxonalarsiz
+- **Backend** — Express 5, MongoDB Atlas
+- **Kolleksiyalar** — `medications`, `doses`, `sleepLogs`, `waterLogs`,
+  `wallet`, `coinLedger`, `settings`, `billing`
 
-Предложение о сдвиге считается в `server/index.js`: берётся медиана фактического
-времени приёма за неделю, сравнивается с плановым, и если расхождение больше 25
-минут при трёх и более наблюдениях — появляется карточка. Медиана, а не среднее:
-один приём в три часа ночи после смены не должен утянуть за собой всю неделю.
+Mahsulot qoidalari (uyqu me'yori, tanga iqtisodi, do'kon, narxlar) bitta
+joyda — `server/rules.js`. Eslatmani surish taklifi `server/index.js` da
+hisoblanadi: haftalik haqiqiy qabul vaqtining **medianasi** reja bilan
+solishtiriladi; farq 25 daqiqadan katta va kamida uchta kuzatuv bo'lsa,
+taklif chiqadi. O'rtacha emas, mediana — tundagi bitta kechikish butun
+haftani buzmasligi uchun.
 
-Перед демо см. `DEPLOY.md`.
+Demodan oldin `DEPLOY.md` ga qarang.
